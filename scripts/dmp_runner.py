@@ -18,7 +18,7 @@ if __name__ == "__main__":
     use_gripper = False
     camera_configs = {
         "wrist_image": {"serial": "18475182", "exposure_time": 12000, "gain": 8, "fps": 45},
-        "front_image": {"serial": "18475176", "exposure_time": 7000, "gain": 8, "fps": 45},
+        # "front_image": {"serial": "18475176", "exposure_time": 7000, "gain": 8, "fps": 45},
     }
 
     def select_demo(path):
@@ -39,7 +39,7 @@ if __name__ == "__main__":
         save_dir="/home/user/wam_ros/wam_ws/src/wam_haptic_dmps/dataset",
         on_select_demo=select_demo,
         episode_name=lambda i: f"episode_{i}",
-        image_size=(224, 224),
+        image_size=(128, 128),
     )
     rospy.on_shutdown(lambda: setattr(runner, "system_running", False))
     runner.run()
